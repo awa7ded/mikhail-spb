@@ -253,3 +253,18 @@ footer { margin-top: 64px; padding-top: 24px; padding-bottom: 24px; border-top: 
   #hero { margin-top: 16px !important; padding-top: 16px !important; }
   .hero-buttons a { width: 100% !important; text-align: center !important; }
 }
+/* Доступность и плавность */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.case-card,
+.review-card,
+.portfolio-item,
+#why ul li,
+#services ul li,
+#faq details {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
