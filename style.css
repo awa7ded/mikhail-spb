@@ -25,7 +25,10 @@ body {
   line-height: 1.6;
   font-size: 16px;
   padding-bottom: 40px;
+  overflow-x: hidden;
 }
+
+img { max-width: 100%; height: auto; }
 
 a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
 a:hover { opacity: 0.8; }
@@ -72,7 +75,19 @@ section + section::before { content: ""; display: block; height: 1px; width: 60%
 .fade-in.visible { opacity: 1; transform: translateY(0); }
 
 /* ШАПКА */
-header { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(18, 20, 23, 0.85); backdrop-filter: blur(10px); z-index: 100; }
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: rgba(18, 20, 23, 0.85);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+}
 header > div { font-weight: 700; font-size: 18px; letter-spacing: 0.5px; }
 header nav { display: flex; gap: 20px; flex-wrap: wrap; }
 header nav a { color: var(--text-muted); font-size: 14px; }
@@ -203,27 +218,17 @@ footer { margin-top: 64px; padding-top: 24px; padding-bottom: 24px; border-top: 
   #hero { grid-template-columns: 1fr; }
   .about-grid { grid-template-columns: 1fr; }
   .hero-image { order: -1; }
+  header { position: static; }
 }
+
 @media (max-width: 600px) {
-  header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  header { flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 20px; padding-bottom: 20px; }
   header nav { gap: 14px; }
   header nav a { font-size: 13px; }
+  header, section, footer { padding-left: 24px; padding-right: 24px; }
   section { margin-top: 48px; }
-  #hero { margin-top: 32px; }
+  #hero { margin-top: 16px; padding-top: 16px; }
   .hero-content h1 { font-size: 28px; }
   .hero-content p { font-size: 16px; }
-}
-/* Защита от горизонтального скролла и отступы на мобильных */
-body {
-  overflow-x: hidden;
-}
-img {
-  max-width: 100%;
-  height: auto;
-}
-@media (max-width: 600px) {
-  header, section, footer {
-    padding-left: 24px;
-    padding-right: 24px;
-  }
+  .hero-buttons a { width: 100%; text-align: center; }
 }
