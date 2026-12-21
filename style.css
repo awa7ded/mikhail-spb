@@ -22,12 +22,14 @@ html { scroll-behavior: smooth; }
 
 body {
   font-family: var(--font);
-  background: var(--bg);
+  background: #121417 url("images/background.svg") center / cover no-repeat;
+  background-attachment: fixed;
   color: var(--text);
   line-height: 1.6;
   font-size: 16px;
   padding-bottom: 40px;
   overflow-x: hidden;
+  min-height: 100vh;
 }
 
 img { max-width: 100%; height: auto; }
